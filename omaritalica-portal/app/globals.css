@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --verde: #1b7a5b;
+  --rosso: #e63950;
+}
+
+@layer base {
+  h1, h2, h3 {
+    @apply font-display;
+  }
+  body {
+    font-feature-settings: "ss01";
+  }
+  :focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* firma visiva: l'onda tricolore che riprende il logo */
+  .onda-tricolore {
+    height: 4px;
+    background: linear-gradient(
+      100deg,
+      var(--verde) 0%,
+      var(--verde) 38%,
+      #faf9f5 47%,
+      #faf9f5 53%,
+      var(--rosso) 62%,
+      var(--rosso) 100%
+    );
+    border-radius: 999px;
+  }
+
+  .card {
+    @apply rounded-2xl border border-sabbia bg-white p-6 shadow-card;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-sabbia bg-white px-3.5 py-2.5 text-sm
+      placeholder:text-inchiostro/35 focus:border-verde focus:outline-none;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-inchiostro/55;
+  }
+
+  .btn-verde {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-verde px-4 py-2.5
+      text-sm font-semibold text-white transition hover:bg-verde-scuro
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-fantasma {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-sabbia
+      bg-white px-4 py-2.5 text-sm font-semibold text-inchiostro transition
+      hover:border-verde hover:text-verde;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+}
